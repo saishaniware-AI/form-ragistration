@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coal Mining Truck Management</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial;
+}
+
+body{
+background:#f2f2f2;
+}
+
+header{
+background:#222;
+color:white;
+padding:20px;
+text-align:center;
+}
+
+.container{
+width:95%;
+margin:auto;
+padding:20px;
+}
+
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:20px;
+margin-bottom:30px;
+}
+
+.card{
+background:white;
+padding:20px;
+border-radius:10px;
+box-shadow:0 0 10px rgba(0,0,0,.2);
+text-align:center;
+}
+
+.card h2{
+font-size:18px;
+margin-bottom:10px;
+}
+
+.card p{
+font-size:30px;
+font-weight:bold;
+color:green;
+}
+
+section{
+background:white;
+padding:20px;
+margin-bottom:20px;
+border-radius:10px;
+box-shadow:0 0 10px rgba(0,0,0,.2);
+}
+
+h3{
+margin-bottom:15px;
+}
+
+input,select{
+width:100%;
+padding:10px;
+margin:8px 0;
+}
+
+button{
+padding:10px 20px;
+background:#2196f3;
+color:white;
+border:none;
+cursor:pointer;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+margin-top:20px;
+}
+
+table th,table td{
+border:1px solid #ddd;
+padding:10px;
+text-align:center;
+}
+
+th{
+background:#222;
+color:white;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Coal Mining Truck Management System</h1>
+</header>
+
+<div class="container">
+
+<div class="cards">
+
+<div class="card">
+<h2>Total Income</h2>
+<p id="income">0</p>
+</div>
+
+<div class="card">
+<h2>Total Expense</h2>
+<p id="expense">0</p>
+</div>
+
+<div class="card">
+<h2>Profit</h2>
+<p id="profit">0</p>
+</div>
+
+<div class="card">
+<h2>Total Material (Ton)</h2>
+<p id="material">0</p>
+</div>
+
+</div>
+
+<section>
+
+<h3>Add Income</h3>
+
+<input type="number" id="incomeValue" placeholder="Income Amount">
+
+<button onclick="addIncome()">Add Income</button>
+
+</section>
+
+<section>
+
+<h3>Add Expense</h3>
+
+<input type="number" id="expenseValue" placeholder="Expense Amount">
+
+<button onclick="addExpense()">Add Expense</button>
+
+</section>
+
+<section>
+
+<h3>Add Truck Trip</h3>
+
+<select id="truck">
+<option>Truck 1</option>
+<option>Truck 2</option>
+<option>Truck 3</option>
+<option>Truck 4</option>
+</select>
+
+<input type="text" id="driver" placeholder="Driver Name">
+
+<input type="text" id="from" placeholder="From">
+
+<input type="text" id="to" placeholder="To">
+
+<input type="number" id="tons" placeholder="Material (Ton)">
+
+<button onclick="addTrip()">Save Trip</button>
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>Truck</th>
+
+<th>Driver</th>
+
+<th>From</th>
+
+<th>To</th>
+
+<th>Ton</th>
+
+</tr>
+
+</thead>
+
+<tbody id="tripTable">
+
+</tbody>
+
+</table>
+
+</section>
+
+</div>
+
+<script>
+
+let income=0;
+let expense=0;
+let material=0;
+
+function update(){
+
+document.getElementById("income").innerHTML=income;
+
+document.getElementById("expense").innerHTML=expense;
+
+document.getElementById("profit").innerHTML=income-expense;
+
+document.getElementById("material").innerHTML=material;
+
+}
+
+function addIncome(){
+
+let value=Number(document.getElementById("incomeValue").value);
+
+income+=value;
+
+update();
+
+document.getElementById("incomeValue").value="";
+
+}
+
+function addExpense(){
+
+let value=Number(document.getElementById("expenseValue").value);
+
+expense+=value;
+
+update();
+
+document.getElementById("expenseValue").value="";
+
+}
+
+function addTrip(){
+
+let truck=document.getElementById("truck").value;
+
+let driver=document.getElementById("driver").value;
+
+let from=document.getElementById("from").value;
+
+let to=document.getElementById("to").value;
+
+let ton=Number(document.getElementById("tons").value);
+
+material+=ton;
+
+update();
+
+let row="<tr><td>"+truck+"</td><td>"+driver+"</td><td>"+from+"</td><td>"+to+"</td><td>"+ton+"</td></tr>";
+
+document.getElementById("tripTable").innerHTML+=row;
+
+document.getElementById("driver").value="";
+document.getElementById("from").value="";
+document.getElementById("to").value="";
+document.getElementById("tons").value="";
+
+}
+
+</script>
+
+</body>
+</html>
